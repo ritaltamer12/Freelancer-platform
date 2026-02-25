@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>job seeker</title>
+        <link rel="stylesheet" href="/job.css">
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Job Seeker</h1>
+            </div>
+            <ul class="menu" style="display: flex;">
+                <li style="list-style-type: none; padding-left: 0; margin-right:20px"><a href="/freelancer">Home</a></li>
+                <li style="list-style-type: none; padding-left: 0; margin-right:20px"><a href="/apply">Apply</a></li>
+                <span>Welcome, <%= session.username || 'Guest' %></span>
+                <a href="/logout">Logout</a>
+            </ul>
+            <form method="get">
+                <input type="text" name="search" placeholder="Find applicant">
+                <button type="submit">Search</button>
+            </form>
+        </nav>
+
+        <div class="products">
+            <% if (jobs.length == 0){ %>
+            <p>no Job Listing</p>
+            <% } else { %> 
+            <% jobs.forEach(j =>{ %>
+                <div class="card">
+                    <h3><%= j.title %></h3>
+                    <p><%= j.description %></p>
+                    <p><%= j.requiredSkill %></p>
+                    <p><%= j.experienceLevel %></p>
+                    <p><%= j.salaryMax %></p>
+                    <p><%= j.salaryMin %></p>
+                    <p><%= j.location %></p>
+                </div>
+            <% }) %>
+            <% } %>
+        </div>
+    </body>
+</html>

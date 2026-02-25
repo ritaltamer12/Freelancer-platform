@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Apply</title>
+        <link rel="stylesheet" href="/job.css">
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Job Seeker</h1>
+            </div>
+            <ul class="menu" style="display: flex;">
+                <li style="list-style-type: none; padding-left: 0; margin-right:20px"><a href="/freelancer">Home</a></li>
+                <li style="list-style-type: none; padding-left: 0;"><a href="/apply">Apply</a></li>
+            </ul>
+            <form method="get">
+                <input type="text" name="search" placeholder="Find applicant">
+                <button type="submit">Search</button>
+            </form>
+        </nav>
+
+        <form method="post" action="/apply" class="form">
+            <input type="text" name="seekerName" placeholder="User Name" required class="name">
+
+            <textarea name="resume" placeholder="uplode your resume (URL)" required class="textarea"></textarea>
+        
+            <button type="submit">Submit Application</button>
+        </form>
+    </body>
+</html>

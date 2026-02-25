@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>employer</title>
+        <link rel="stylesheet" href="/job.css">
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Company</h1>
+            </div>
+            <ul class="menu" style="display: flex;">
+                <li style="list-style-type: none; padding-left: 0; margin-right:20px"><a href="/employer">Home</a></li>
+                <li style="list-style-type: none; padding-left: 0; margin-right:20px"><a href="/addJob">Add_Job</a></li>
+                <span>Welcome, <%= session.username || 'Guest' %></span>
+                <a href="/logout">Logout</a>
+            </ul>
+            <form method="get" action="search">
+                <input type="text" name="search" placeholder="Find applicant">
+                <button type="submit">Search</button>
+            </form>
+        </nav>
+
+         <div class="products">
+            <% if (application.length == 0){ %>
+            <p>NO Applications</p>
+            <% } else { %> 
+            <% application.forEach(a =>{ %>
+                <div class="card">
+                    <h3><%= a.seekerName %></h3>
+                    <p><%= a.resume %></p>
+                </div>
+            <% }) %>
+            <% } %>
+        </div>
+
+    </body>
+</html>

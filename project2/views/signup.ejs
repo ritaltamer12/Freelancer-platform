@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Signup</title>
+        <style>
+            body {
+            margin: 0;
+            padding: 0;
+            background: #eef3ff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            }
+
+            .box {
+            background: #ffffff;
+            padding: 40px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+
+            label {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+            }
+
+            input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px 0;
+            border-radius: 6px;
+            border: 1px solid #c9d1ff;
+            outline: none;
+            font-size: 14px;
+            }
+
+            input[type="text"]:focus, input[type="password"]:focus {
+            border-color: #f5f5f5;
+            }
+            .checkbox {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            }
+            .sign-btn {
+            width: 100%;
+            background: #f5f5f5;
+            color: black;
+            padding: 12px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            }
+            .sign-btn a{
+                text-decoration: none;
+                 color: white;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="box">
+            <h1>SignUp</h1>
+            <form method="post">
+                <label>Username: </label><br>
+                <input type="text" name="username" required>
+
+                <label>Password: </label><br>
+                <input type="password" name="password" required>
+
+                <select  name="Usertype" required class="checkbox">
+                    <option value="">...UserType...</option>
+                    <option value="jobSeeker">Job Seeker ..(Looking for a job) </option>
+                    <option value="employer">Employer ..(Looking for Emploees) </option>
+                </select>
+
+                <label>Write your Skills: </label><br>
+                <textarea name="Skills" placeholder="Enter Skills"></textarea>
+
+                <textarea name="resume" placeholder="uplode your resume (URL)" required></textarea>
+                <br>
+                <label>List your Experiences: </label>
+                <input type="text" placeholder="Company" name="expCompany">
+                <input type="text" placeholder="Position" name="expPosition">
+                <input type="text" placeholder="Duration" name="expDuration">
+
+                <label>State your place of emplyoment: ..(as for employers only)</label>
+                <input type="text" name="company" placeholder="Company Name">
+
+                <button type="submit" class="sign-btn">Sign Up</button>
+            </form>
+        </div>
+    </body>
+</html>
